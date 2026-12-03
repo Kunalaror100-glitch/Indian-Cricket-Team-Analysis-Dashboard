@@ -734,7 +734,7 @@ elif opt=="Visualization":
                 title="Total Wins by Teams",
                 text="Wins"
             )
-            st.plotly_chart(fig1, use_container_width=True,key="fig1_chart")
+            st.plotly_chart(fig2, use_container_width=True)
             
             
             # 3. Match Between vs Winner
@@ -751,7 +751,7 @@ elif opt=="Visualization":
                 title="Match Between vs Winner",
                 text="Wins"
             )
-            st.plotly_chart(fig1, use_container_width=True)
+            st.plotly_chart(fig3, use_container_width=True)
             
             
             # 4. Winner Percentage by Matchup
@@ -778,7 +778,7 @@ elif opt=="Visualization":
                 title="Winner Percentage by Matchup",
                 text_auto=".1f"
             )
-            st.plotly_chart(fig1, use_container_width=True)
+            st.plotly_chart(fig4, use_container_width=True)
             
             
             # 5. Top 10 Batsmen by Runs
@@ -796,7 +796,7 @@ elif opt=="Visualization":
                 title="Top 10 Batsmen by Total Runs",
                 text="Runs"
             )
-            st.plotly_chart(fig1, use_container_width=True)
+            st.plotly_chart(fig5, use_container_width=True)
 
 
         
