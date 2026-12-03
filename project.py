@@ -221,7 +221,7 @@ elif opt=="Visualization":
     if player != "All":
         data = data[data["Batsman_Name"] == player]
 
-    tab1,tab2, tab3, tab4 = st.tabs(["Top Player's","Player's Performance","Dismissal Analysis","Player's Comparison"])
+    tab1,tab2, tab3, tab4, tab5 = st.tabs(["Top Player's","Player's Performance","Dismissal Analysis","Player's Comparison","Match Analysis"])
 
     with tab1:
 
