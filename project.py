@@ -700,12 +700,6 @@ elif opt=="Visualization":
 
         st.plotly_chart(fig, use_container_width=True)
     with 5:
-
-# Remove duplicate player rows to count matches once
-        matches = df.drop_duplicates(
-            subset=["Match_no", "Year", "Match_Between"]
-        )
-        
         # 1. Match Between Analysis
         match_count = matches["Match_Between"].value_counts().reset_index()
         match_count.columns = ["Match_Between", "Matches"]
