@@ -734,7 +734,7 @@ elif opt=="Visualization":
                 title="Total Wins by Teams",
                 text="Wins"
             )
-            st.plotly_chart(fig1, use_container_width=True)
+            st.plotly_chart(fig1, use_container_width=True,key="fig1_chart")
             
             
             # 3. Match Between vs Winner
