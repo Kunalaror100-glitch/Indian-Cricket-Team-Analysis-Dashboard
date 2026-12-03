@@ -702,13 +702,12 @@ elif opt=="Visualization":
 
 
         with tab5:
-
-            # Remove duplicate player rows
-            matches = df.drop_duplicates(
-                subset=["Match_no", "Year", "Match_Between"]
-            )
             
-            # 1. Match Between Analysis
+            # One row per match (multiple batsmen per match)
+            matches = df.drop_duplicates(subset=["Match_no"])
+            
+            
+            # 1. Matches Between Teams
             match_count = matches["Match_Between"].value_counts().reset_index()
             match_count.columns = ["Match_Between", "Matches"]
             
@@ -716,13 +715,14 @@ elif opt=="Visualization":
                 match_count,
                 x="Match_Between",
                 y="Matches",
-                title="Matches Between Teams",
+                color="Match_Between",
+                title="Total Matches Between Teams",
                 text="Matches"
             )
-            fig1.show()
+            st.plotly_chart(fig1, use_container_width=True)
             
             
-            # 2. Winner Analysis
+            # 2. Total Wins by Teams
             winner_count = matches["Winner"].value_counts().reset_index()
             winner_count.columns = ["Winner", "Wins"]
             
@@ -730,11 +730,11 @@ elif opt=="Visualization":
                 winner_count,
                 x="Winner",
                 y="Wins",
-                title="Total Wins by Teams",
                 color="Winner",
+                title="Total Wins by Teams",
                 text="Wins"
             )
-            fig2.show()
+            st.plotly_chart(fig1, use_container_width=True)
             
             
             # 3. Match Between vs Winner
@@ -751,27 +751,10 @@ elif opt=="Visualization":
                 title="Match Between vs Winner",
                 text="Wins"
             )
-            fig3.show()
+            st.plotly_chart(fig1, use_container_width=True)
             
             
-            # 4. Year-wise Winner Analysis
-            year_winner = matches.groupby(
-                ["Year", "Winner"]
-            ).size().reset_index(name="Wins")
-            
-            fig4 = px.bar(
-                year_winner,
-                x="Year",
-                y="Wins",
-                color="Winner",
-                barmode="group",
-                title="Year-wise Winner Analysis",
-                text="Wins"
-            )
-            fig4.show()
-            
-            
-            # 5. Matchup-wise Winner Percentage
+            # 4. Winner Percentage by Matchup
             match_total = matches.groupby(
                 "Match_Between"
             ).size().reset_index(name="Total_Matches")
@@ -786,17 +769,34 @@ elif opt=="Visualization":
                 match_winner["Total_Matches"] * 100
             )
             
-            fig5 = px.bar(
+            fig4 = px.bar(
                 match_winner,
                 x="Match_Between",
                 y="Win_Percentage",
                 color="Winner",
                 barmode="group",
-                title="Matchup-wise Winner Percentage",
-                labels={"Win_Percentage": "Win Percentage (%)"},
+                title="Winner Percentage by Matchup",
                 text_auto=".1f"
             )
-            fig5.show()
+            st.plotly_chart(fig1, use_container_width=True)
+            
+            
+            # 5. Top 10 Batsmen by Runs
+            top_batsmen = df.groupby(
+                "Batsman_Name"
+            )["Runs"].sum().reset_index()
+            
+            top_batsmen = top_batsmen.nlargest(10, "Runs")
+            
+            fig5 = px.bar(
+                top_batsmen,
+                x="Batsman_Name",
+                y="Runs",
+                color="Batsman_Name",
+                title="Top 10 Batsmen by Total Runs",
+                text="Runs"
+            )
+            st.plotly_chart(fig1, use_container_width=True)
 
 
         
