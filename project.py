@@ -699,56 +699,10 @@ elif opt=="Visualization":
 )
 
         st.plotly_chart(fig, use_container_width=True)
-    with tab5:
-        # 1. Match Between Analysis
-        match_count = matches["Match_Between"].value_counts().reset_index()
-        match_count.columns = ["Match_Between", "Matches"]
-        
-         fig1 = px.bar(
-            match_count,
-            x="Match_Between",
-            y="Matches",
-            title="Matches Between Teams",
-            color="Match_Between"
-         )
-         fig1.show()
-        
-        
-        # 2. Winner Analysis
-        winner_count = matches["Winner"].value_counts().reset_index()
-        winner_count.columns = ["Winner", "Wins"]
-        
-         fig2 = px.pie(
-            winner_count,
-            names="Winner",
-            values="Wins",
-            title="Total Wins by Teams"
-         )
-         fig2.show()
-        
-        
-        # 3. Match Between vs Winner
-         fig3 = px.histogram(
-            matches,
-            x="Match_Between",
-            color="Winner",
-            barmode="group",
-            title="Match Between vs Winner"
-         )
-         fig3.show()
-        
-        
-        # 4. Year-wise Winner Analysis
-         fig4 = px.histogram(
-            matches,
-            x="Year",
-            color="Winner",
-            barmode="group",
-            title="Year-wise Winner Analysis"
-         )
-         fig4.show()
 
 
+        with tab5:
+            st.subheader("🏏match analysis")
 
         
 elif opt=="About":
