@@ -702,7 +702,102 @@ elif opt=="Visualization":
 
 
         with tab5:
-            st.subheader("🏏match analysis")
+
+            # Remove duplicate player rows
+            matches = df.drop_duplicates(
+                subset=["Match_no", "Year", "Match_Between"]
+            )
+            
+            # 1. Match Between Analysis
+            match_count = matches["Match_Between"].value_counts().reset_index()
+            match_count.columns = ["Match_Between", "Matches"]
+            
+            fig1 = px.bar(
+                match_count,
+                x="Match_Between",
+                y="Matches",
+                title="Matches Between Teams",
+                text="Matches"
+            )
+            fig1.show()
+            
+            
+            # 2. Winner Analysis
+            winner_count = matches["Winner"].value_counts().reset_index()
+            winner_count.columns = ["Winner", "Wins"]
+            
+            fig2 = px.bar(
+                winner_count,
+                x="Winner",
+                y="Wins",
+                title="Total Wins by Teams",
+                color="Winner",
+                text="Wins"
+            )
+            fig2.show()
+            
+            
+            # 3. Match Between vs Winner
+            match_winner = matches.groupby(
+                ["Match_Between", "Winner"]
+            ).size().reset_index(name="Wins")
+            
+            fig3 = px.bar(
+                match_winner,
+                x="Match_Between",
+                y="Wins",
+                color="Winner",
+                barmode="group",
+                title="Match Between vs Winner",
+                text="Wins"
+            )
+            fig3.show()
+            
+            
+            # 4. Year-wise Winner Analysis
+            year_winner = matches.groupby(
+                ["Year", "Winner"]
+            ).size().reset_index(name="Wins")
+            
+            fig4 = px.bar(
+                year_winner,
+                x="Year",
+                y="Wins",
+                color="Winner",
+                barmode="group",
+                title="Year-wise Winner Analysis",
+                text="Wins"
+            )
+            fig4.show()
+            
+            
+            # 5. Matchup-wise Winner Percentage
+            match_total = matches.groupby(
+                "Match_Between"
+            ).size().reset_index(name="Total_Matches")
+            
+            match_winner = match_winner.merge(
+                match_total,
+                on="Match_Between"
+            )
+            
+            match_winner["Win_Percentage"] = (
+                match_winner["Wins"] /
+                match_winner["Total_Matches"] * 100
+            )
+            
+            fig5 = px.bar(
+                match_winner,
+                x="Match_Between",
+                y="Win_Percentage",
+                color="Winner",
+                barmode="group",
+                title="Matchup-wise Winner Percentage",
+                labels={"Win_Percentage": "Win Percentage (%)"},
+                text_auto=".1f"
+            )
+            fig5.show()
+
 
         
 elif opt=="About":
