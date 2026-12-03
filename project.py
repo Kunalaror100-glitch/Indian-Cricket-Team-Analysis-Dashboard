@@ -780,26 +780,6 @@ elif opt=="Visualization":
             )
             st.plotly_chart(fig4, use_container_width=True)
             
-            
-            # 5. Top 10 Batsmen by Runs
-            top_batsmen = df.groupby(
-                "Batsman_Name"
-            )["Runs"].sum().reset_index()
-            
-            top_batsmen = top_batsmen.nlargest(10, "Runs")
-            
-            fig5 = px.bar(
-                top_batsmen,
-                x="Batsman_Name",
-                y="Runs",
-                color="Batsman_Name",
-                title="Top 10 Batsmen by Total Runs",
-                text="Runs"
-            )
-            st.plotly_chart(fig5, use_container_width=True)
-
-
-        
 elif opt=="About":
     st.markdown("""
 <h1 style='text-align:center;color:#FFD700;'>
