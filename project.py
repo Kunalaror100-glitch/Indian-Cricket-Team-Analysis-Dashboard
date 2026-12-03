@@ -360,55 +360,6 @@ elif opt=="Visualization":
         st.plotly_chart(fig, use_container_width=True)
 
 
-    # with tab3:
-
-    #     c1, c2 = st.columns(2)
-
-    #     with c1:
-
-    #         fig = px.histogram(
-    #             data,
-    #             x="Runs",
-    #             nbins=25,
-    #             title="Runs Distribution"
-    #         )
-
-    #         st.plotly_chart(fig, use_container_width=True)
-
-    #     with c2:
-
-    #         fig = px.histogram(
-    #             data,
-    #             x="Strike_Rate",
-    #             nbins=25,
-    #             title="Strike Rate Distribution"
-    #         )
-
-    #         st.plotly_chart(fig, use_container_width=True)
-
-    #     c3, c4 = st.columns(2)
-
-    #     with c3:
-
-    #         fig = px.box(
-    #             data,
-    #             y="Runs",
-    #             title="Runs Box Plot"
-    #         )
-
-    #         st.plotly_chart(fig, use_container_width=True)
-
-    #     with c4:
-
-    #         fig = px.violin(
-    #             data,
-    #             y="Runs",
-    #             box=True,
-    #             title="Runs Violin Plot"
-    #         )
-
-    #         st.plotly_chart(fig, use_container_width=True)
-
         with tab3:
 
             dismissal = (
@@ -748,6 +699,63 @@ elif opt=="Visualization":
 )
 
         st.plotly_chart(fig, use_container_width=True)
+    with 5:
+
+# Remove duplicate player rows to count matches once
+        matches = df.drop_duplicates(
+            subset=["Match_no", "Year", "Match_Between"]
+        )
+        
+        # 1. Match Between Analysis
+        match_count = matches["Match_Between"].value_counts().reset_index()
+        match_count.columns = ["Match_Between", "Matches"]
+        
+        fig1 = px.bar(
+            match_count,
+            x="Match_Between",
+            y="Matches",
+            title="Matches Between Teams",
+            color="Match_Between"
+        )
+        fig1.show()
+        
+        
+        # 2. Winner Analysis
+        winner_count = matches["Winner"].value_counts().reset_index()
+        winner_count.columns = ["Winner", "Wins"]
+        
+        fig2 = px.pie(
+            winner_count,
+            names="Winner",
+            values="Wins",
+            title="Total Wins by Teams"
+        )
+        fig2.show()
+        
+        
+        # 3. Match Between vs Winner
+        fig3 = px.histogram(
+            matches,
+            x="Match_Between",
+            color="Winner",
+            barmode="group",
+            title="Match Between vs Winner"
+        )
+        fig3.show()
+        
+        
+        # 4. Year-wise Winner Analysis
+        fig4 = px.histogram(
+            matches,
+            x="Year",
+            color="Winner",
+            barmode="group",
+            title="Year-wise Winner Analysis"
+        )
+        fig4.show()
+
+
+
         
 elif opt=="About":
     st.markdown("""
