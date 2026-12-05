@@ -12,12 +12,7 @@ from streamlit_option_menu import option_menu
 
 st.set_page_config(page_title="Indian Cricket ODI Analysis",page_icon="🏏",layout="wide")
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-
-# Load CSV file
-DATA_FILE = os.path.join(BASE_DIR, "ODI_with_random_winners.csv")
-
-df = pd.read_csv(DATA_FILE)
+df = pd.read_csv("ODI_with_random_winners.csv")
 backgrounds = [
     "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=1920&q=80",  # Cricket stadium
     "https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=1920&q=80",  # Cricket ground
