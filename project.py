@@ -15,7 +15,7 @@ st.set_page_config(page_title="Indian Cricket ODI Analysis",page_icon="🏏",lay
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # Load CSV file
-DATA_FILE = os.path.join(BASE_DIR, "ODI_with_random_winners(1).csv")
+DATA_FILE = os.path.join(BASE_DIR, "ODI_with_random_winners.csv")
 
 df = pd.read_csv(DATA_FILE)
 backgrounds = [
